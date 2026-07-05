@@ -1,6 +1,6 @@
 {
   "name": "@documentei/mcp",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Servidor MCP do Documentei: CRUD completo de docs, changelog, seções e políticas via IA.",
   "type": "module",
   "bin": { "documentei-mcp": "dist/index.js" },

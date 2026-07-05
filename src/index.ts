@@ -3,7 +3,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 
-const API_BASE = process.env.DOCUMENTEI_API_BASE ?? "http://localhost:3000";
+const API_BASE = process.env.DOCUMENTEI_API_BASE ?? "https://documentei-app.vercel.app";
 const API_KEY = process.env.DOCUMENTEI_API_KEY;
 const TIMEOUT_MS = Number(process.env.DOCUMENTEI_API_TIMEOUT_MS) || 15000;
 
@@ -11,10 +11,10 @@ if (!API_KEY) {
   console.error("Falta DOCUMENTEI_API_KEY (a apiKey do seu projeto no Documentei).");
   process.exit(1);
 }
-// B2: base não definida cai em localhost — avisa no boot p/ não falhar em silêncio.
+// Base não definida usa a prod hospedada — avisa no boot p/ quem roda self-hosted saber.
 if (!process.env.DOCUMENTEI_API_BASE) {
   console.error(
-    `DOCUMENTEI_API_BASE não definido — usando ${API_BASE}. Em produção, defina a URL real da sua instância Documentei.`,
+    `DOCUMENTEI_API_BASE não definido — usando o padrão ${API_BASE}. Defina só se rodar uma instância própria.`,
   );
 }
 

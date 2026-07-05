@@ -34,7 +34,7 @@ reposiciona. `*_set_published` publica/despublica por id sem mexer no conteúdo.
 | Env | Obrigatória | Default | Descrição |
 |---|---|---|---|
 | `DOCUMENTEI_API_KEY` | sim | — | A `apiKey` do seu projeto (1 chave = 1 projeto). Gere em **Configurações do projeto → API**. |
-| `DOCUMENTEI_API_BASE` | **sim em produção** | `http://localhost:3000` | Base da API. Em produção use `https://documentei-app.vercel.app`. O default é local — sem essa env o MCP bate em `localhost` e falha. |
+| `DOCUMENTEI_API_BASE` | não | `https://documentei-app.vercel.app` | Base da API. Já aponta pra prod hospedada — defina só se rodar uma instância própria (ex.: `http://localhost:3000` em dev). |
 | `DOCUMENTEI_API_TIMEOUT_MS` | não | `15000` | Timeout por chamada (com 1 retry em 429/5xx). |
 
 ## Conectar
