@@ -1,0 +1,11 @@
+{
+  "name": "documentei",
+  "owner": { "name": "Documentei" },
+  "plugins": [
+    {
+      "name": "documentei",
+      "source": "./",
+      "description": "Docs, changelog e políticas do Documentei via IA."
+    }
+  ]
+}

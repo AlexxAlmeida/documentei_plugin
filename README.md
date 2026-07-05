@@ -33,8 +33,8 @@ reposiciona. `*_set_published` publica/despublica por id sem mexer no conteúdo.
 
 | Env | Obrigatória | Default | Descrição |
 |---|---|---|---|
-| `DOCUMENTEI_API_KEY` | sim | — | A `apiKey` do seu projeto (1 chave = 1 projeto). |
-| `DOCUMENTEI_API_BASE` | não | `http://localhost:3000` | Base da API do Documentei. Avisa no boot se não definida. |
+| `DOCUMENTEI_API_KEY` | sim | — | A `apiKey` do seu projeto (1 chave = 1 projeto). Gere em **Configurações do projeto → API**. |
+| `DOCUMENTEI_API_BASE` | **sim em produção** | `http://localhost:3000` | Base da API. Em produção use `https://documentei-app.vercel.app`. O default é local — sem essa env o MCP bate em `localhost` e falha. |
 | `DOCUMENTEI_API_TIMEOUT_MS` | não | `15000` | Timeout por chamada (com 1 retry em 429/5xx). |
 
 ## Conectar
@@ -42,18 +42,24 @@ reposiciona. `*_set_published` publica/despublica por id sem mexer no conteúdo.
 ### Claude Code
 
 ```
-/plugin marketplace add SEU_USUARIO/documentei-plugin
+/plugin marketplace add AlexxAlmeida/documentei_plugin
 /plugin install documentei
 ```
 
-Depois defina `DOCUMENTEI_API_KEY` (e `DOCUMENTEI_API_BASE` se já tiver deploy).
+Depois exporte as envs no shell (o `.mcp.json` do plugin lê `DOCUMENTEI_API_KEY` do
+ambiente):
+
+```bash
+export DOCUMENTEI_API_KEY=sk_xxx
+export DOCUMENTEI_API_BASE=https://documentei-app.vercel.app
+```
 
 ### Codex (caminho universal hoje)
 
 ```bash
 codex mcp add documentei \
   -e DOCUMENTEI_API_KEY=sk_xxx \
-  -e DOCUMENTEI_API_BASE=https://sua-instancia \
+  -e DOCUMENTEI_API_BASE=https://documentei-app.vercel.app \
   -- npx -y @documentei/mcp
 ```
 
@@ -82,12 +88,21 @@ contrato CRUD completo já estão implementados no `client/`.
 
 ## Publicar
 
+Duas entregas, dois canais. O npm vem **primeiro** — o plugin roda `npx @documentei/mcp`,
+então sem o pacote no registry nada conecta.
+
 ```bash
-npm publish --access public   # @documentei/mcp no npm
-git push -u origin main       # o repo vira seu marketplace
+# 1. motor MCP no npm (prepublishOnly já roda o build)
+npm login
+npm publish --access public          # @documentei/mcp
+
+# 2. o repo vira o marketplace do Claude Code
+git push -u origin main
 ```
+
+Bump de versão: mantenha `package.json`, `.claude-plugin/plugin.json` e
+`.codex-plugin/plugin.json` **na mesma versão** antes de publicar.
 
 ## Licença
 
 MIT.
-# documentei_plugin

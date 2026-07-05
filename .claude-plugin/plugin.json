@@ -1,0 +1,9 @@
+{
+  "name": "documentei",
+  "version": "2.0.0",
+  "description": "Atualize docs, changelog e políticas do Documentei pelo Claude Code.",
+  "author": { "name": "Documentei" },
+  "license": "MIT",
+  "mcpServers": "./.mcp.json",
+  "commands": "./commands/"
+}

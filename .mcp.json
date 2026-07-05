@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "documentei": {
+      "command": "npx",
+      "args": ["-y", "@documentei/mcp"],
+      "env": {
+        "DOCUMENTEI_API_KEY": "${DOCUMENTEI_API_KEY}",
+        "DOCUMENTEI_API_BASE": "${DOCUMENTEI_API_BASE:-https://documentei-app.vercel.app}"
+      }
+    }
+  }
+}
